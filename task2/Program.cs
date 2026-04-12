@@ -9,18 +9,17 @@ while (true)
 {
     Console.Write(Prompt);
     var line = Console.ReadLine();
-    if (line is null)
-        break;
+    if (string.IsNullOrWhiteSpace(line)) {
+        if (line is null) {
+            break;
+        }
+        Console.WriteLine("Пусто — напишите марку или done.");
+        continue;
+    }
 
     var input = line.Trim();
     if (input.Equals("done", StringComparison.OrdinalIgnoreCase))
         break;
-
-    if (input.Length == 0)
-    {
-        Console.WriteLine("Пусто — напишите марку или done.");
-        continue;
-    }
 
     if (!Enum.TryParse<CarType>(input, ignoreCase: true, out var carType))
     {
