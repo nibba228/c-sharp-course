@@ -1,0 +1,14 @@
+[Bb]in/
+[Oo]bj/
+
+.vs/
+.idea/
+*.user
+*.suo
+
+[Ll]og/
+[Ll]ogs/
+
+**/packages/
+
+.DS_Store
